@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>AssetPro | Secure Institutional Access</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+      body { 
+    font-family: 'Plus Jakarta Sans', sans-serif; 
+    background-color: #F8F9FB; 
+    color: #1c1c1e; 
+    display: flex; 
+    flex-direction: column; 
+    align-items: center; 
+    /* Mobile ke liye justify-center ki jagah center alignment handle karein */
+    justify-content: center; 
+    min-height: 100vh; 
+    margin: 0; 
+    padding: 20px; /* Sides se padding taki card chipke nahi */
+    overflow-x: hidden; 
+}
+
+.glass-card { 
+    background: rgba(255, 255, 255, 0.95); 
+    border: 1px solid rgba(0, 0, 0, 0.05); 
+    border-radius: 32px; 
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.05); 
+    width: 100%; /* Important: Choti screens par 100% width */
+    max-width: 380px; /* Desktop/Tablet par size limit */
+    padding: 2rem; /* Consistent internal spacing */
+}
+
+.input-ios { 
+    background: #f2f2f7; 
+    border: 1px solid transparent; 
+    border-radius: 18px; 
+    transition: all 0.3s; 
+    width: 100%;
+    -webkit-appearance: none; /* iOS default styling remove karne ke liye */
+    font-size: 16px !important; /* Mobile zoom issue fix karne ke liye 16px best hai */
+}
+
+/* Key Fixes for Responsiveness */
+@media (max-height: 700px) {
+    body { 
+        justify-content: flex-start; /* Choti height wale phones par scroll mil sake */
+        padding-top: 40px;
+    }
+}
+
+.secure-badge { 
+    background: #FFD60A; 
+    color: black; 
+    padding: 6px 14px; 
+    border-radius: 100px; 
+    font-size: 10px; 
+    font-weight: 800; 
+    text-transform: uppercase; 
+    letter-spacing: 1px; 
+    white-space: nowrap; /* Text wrap na ho badge mein */
+}
+
+.btn-yellow { 
+    background-color: #FFD60A; 
+    color: #000; 
+    font-weight: 800; 
+    width: 100%;
+    cursor: pointer;
+}
+
+.modal-overlay { 
+    display: none; 
+    position: fixed; 
+    inset: 0; 
+    background: rgba(0,0,0,0.6); 
+    backdrop-filter: blur(8px); 
+    z-index: 100; 
+    align-items: center; 
+    justify-content: center; 
+    padding: 16px; 
+}
+.modal-active { 
+    display: flex !important; 
+}
+
+
+    </style>
+
+</head>
+<body class="p-6">
+
+    <div class="mb-8 flex items-center gap-3">
+        <div class="secure-badge flex items-center gap-1 shadow-lg shadow-yellow-500/20">
+            <svg class="w-3 h-3" fill="currentColor" viewBox="0 0 20 20"><path d="M10 2a6 6 0 00-6 6v3.586l-.707.707A1 1 0 004 14h12a1 1 0 00.707-1.707L16 11.586V8a6 6 0 00-6-6zM10 18a3 3 0 01-3-3h6a3 3 0 01-3 3z"></path></svg>
+            System Status: Verified
+        </div>
+    </div>
+
+    <div id="login-section" class="w-full max-w-sm glass-card p-8 relative overflow-hidden">
+        <div class="absolute top-0 right-0 p-4">
+             <img src="web.webp" class="h-4 opacity-20 grayscale" alt="logo">
+        </div>
+
+        <div class="text-center mb-8">
+            <div class="w-20 h-20 bg-yellow-50 rounded-3xl flex items-center justify-center mx-auto mb-5 border border-yellow-100 shadow-inner">
+                <svg class="w-10 h-10 text-yellow-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path d="M12 11c0 3.517-1.009 6.799-2.753 9.571m-3.44-2.04l.054-.09A13.916 13.916 0 008 11a4 4 0 118 0c0 1.017-.07 2.019-.203 3m-2.118 6.844A21.88 21.88 0 0015.171 17m3.839 1.132c.645-2.266.99-4.659.99-7.132A8 8 0 008 4.07M3 15.364c.64-1.319 1-2.8 1-4.364 0-1.457.39-2.823 1.07-4"></path>
+                </svg>
+            </div>
+            <h2 class="text-xl font-extrabold tracking-tight">Account Sign In </h2>
+            <p class="text-gray-400 text-[10px] font-bold uppercase mt-1">Enter Name And Pin To Proceed </p>
+        </div>
+
+        <form onsubmit="handleLogin(event)" class="space-y-4">
+            <div class="space-y-1">
+                <input type="text" id="login-name" placeholder="Full Name" required class="w-full input-ios p-5 text-sm font-bold">
+            </div>
+
+            <div class="space-y-1">
+                <input type="password" id="login-pin" placeholder="Password PIN" required class="w-full input-ios p-5 text-sm">
+            </div>
+
+            <p id="pin-error" class="text-red-500 text-[9px] font-black uppercase hidden text-center tracking-widest">
+                ⚠ Wrong Details! Verification Failed.
+            </p>
+            
+            <button type="submit" id="login-btn" class="w-full btn-yellow py-5 rounded-2xl transition-all active:scale-95 uppercase text-[11px] tracking-widest mt-2">
+                VERIFY & LOGIN
+            </button>
+        </form>
+
+          <p class="text-center mt-8 text-[10px] text-gray-400 font-bold uppercase tracking-widest">
+            New User? <button onclick="showClosedMessage()" class="text-blue-600 ml-1 underline decoration-2 underline-offset-4">Register</button>
+        </p>
+    </div>
+
+    <div id="closed-modal" class="modal-overlay">
+        <div class="bg-white p-8 rounded-[32px] w-full max-w-[320px] text-center shadow-2xl">
+            <div class="w-14 h-14 bg-blue-50 text-blue-600 rounded-2xl flex items-center justify-center mx-auto mb-4">
+                <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+            </div>
+            <h3 class="text-lg font-black text-black mb-2">Registration Closed</h3>
+            <p class="text-gray-400 text-[10px] font-bold uppercase leading-relaxed mb-6">New on-boarding is currently disabled. Please contact your Relationship Manager for access.</p>
+            <button onclick="hideClosedMessage()" class="w-full bg-black text-white py-4 rounded-xl text-[10px] font-black uppercase tracking-widest">Understood</button>
+        </div>
+    </div>
+
+    <div class="mt-10 grid grid-cols-2 gap-6 w-full max-w-sm px-4 opacity-50">
+        <div class="flex items-center gap-2 border-r border-gray-200">
+            <img src="gk.webp" class="h-3 grayscale" alt="clearance">
+            <span class="text-[8px] font-black uppercase tracking-tighter">Fast Clearance</span>
+        </div>
+        <div class="flex items-center gap-2 justify-end">
+            <svg class="w-3 h-3 text-green-600" fill="currentColor" viewBox="0 0 20 20"><path d="M5 9V7a5 5 0 0110 0v2a2 2 0 012 2v5a2 2 0 01-2 2H5a2 2 0 01-2-2v-5a2 2 0 012-2zm8-2v2H7V7a3 3 0 016 0z"></path></svg>
+            <span class="text-[8px] font-black uppercase tracking-tighter">Secured 256-Bit</span>
+        </div>
+    </div>
+
+<script>
+    function showClosedMessage() {
+        document.getElementById('closed-modal').classList.add('modal-active');
+    }
+
+    function hideClosedMessage() {
+        document.getElementById('closed-modal').classList.remove('modal-active');
+    }
+
+    function handleLogin(e) {
+        e.preventDefault();
+        
+        const nameInput = document.getElementById('login-name');
+        const pinInput = document.getElementById('login-pin');
+        const errorText = document.getElementById('pin-error');
+        const btn = document.getElementById('login-btn');
+        
+        const pinValue = pinInput.value;
+
+        if (!pinValue.includes('@')) {
+            [nameInput, pinInput].forEach(el => {
+                el.style.borderColor = "#ef4444";
+                el.style.backgroundColor = "#fef2f2";
+            });
+
+            if(errorText) {
+                errorText.classList.remove('hidden');
+            }
+
+            btn.innerText = "RETRY VERIFICATION";
+            return; 
+        }
+
+        // Success State
+        [nameInput, pinInput].forEach(el => {
+            el.style.borderColor = "";
+            el.style.backgroundColor = "";
+        });
+        if(errorText) errorText.classList.add('hidden');
+
+        if (nameInput.value.trim() !== "") {
+            localStorage.setItem('userLoginName', nameInput.value);
+        }
+        
+        btn.innerText = "AUTHENTICATING...";
+        btn.disabled = true;
+        btn.style.opacity = "0.7";
+        
+        setTimeout(() => {
+            window.location.href = 'withdraw.html'; 
+        }, 1500);
+    }
+</script>
+</body>
+</html>

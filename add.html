@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Institutional Top-up | Elite</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: #F8F9FB; color: #1c1c1e; }
+        .glass-card { background: white; border-radius: 32px; box-shadow: 0 20px 40px rgba(0,0,0,0.03); border: 1px solid rgba(0,0,0,0.02); }
+        
+        .method-card { border: 2px solid transparent !important; transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); cursor: pointer; background: #f2f2f7; }
+        .method-card.selected { border-color: #FFD60A !important; background-color: white !important; opacity: 1 !important; box-shadow: 0 12px 24px rgba(255, 214, 10, 0.15); transform: translateY(-2px); }
+        
+        .btn-yellow { background: #FFD60A; color: black; font-weight: 800; transition: all 0.2s; }
+        .btn-yellow:active { transform: scale(0.96); opacity: 0.9; }
+        
+        .input-field { background: #f2f2f7; border-radius: 18px; transition: 0.3s; border: 2px solid transparent; }
+        .input-field:focus { border-color: #FFD60A; background: white; outline: none; }
+
+        /* Custom Shake Animation for Errors */
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-8px); }
+            75% { transform: translateX(8px); }
+        }
+        .animate-shake { animation: shake 0.4s cubic-bezier(.36,.07,.19,.97) both; }
+
+        /* SweetAlert Custom Styling to Match Theme */
+        .swal2-popup { border-radius: 28px !important; font-family: 'Plus Jakarta Sans', sans-serif !important; padding: 2rem !important; }
+        .swal2-confirm { background-color: #FFD60A !important; color: black !important; font-weight: 800 !important; border-radius: 15px !important; padding: 12px 30px !important; text-transform: uppercase; font-size: 11px !important; letter-spacing: 1px !important; }
+    </style>
+</head>
+<body class="p-6 pb-24">
+
+    <header class="flex justify-between items-center mb-8">
+        <button onclick="history.back()" class="p-3 bg-white rounded-2xl shadow-sm active:scale-90 transition-transform">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15 19l-7-7 7-7"/></svg>
+        </button>
+        <h1 class="text-[11px] font-[900] uppercase tracking-[2.5px] text-black/80">Institutional Top-up</h1>
+        <div class="w-10"></div>
+    </header>
+
+    <div class="w-full max-w-sm mx-auto">
+        <div class="glass-card p-7 mb-6">
+            <label class="text-[10px] font-black text-gray-400 uppercase tracking-widest ml-1 mb-3 block">Funding Amount</label>
+            <div class="relative">
+                <input type="text" id="topup-amt" oninput="formatTopup(this)" placeholder="₹ 0.00" class="w-full input-field p-5 text-2xl font-[900] tracking-tight text-black">
+            </div>
+            
+            <div class="grid grid-cols-3 gap-3 mt-5">
+                <button onclick="setAmt(500)" class="py-2.5 bg-gray-50 rounded-xl text-[10px] font-extrabold border border-gray-100 hover:bg-gray-100 transition-colors">+₹500</button>
+                <button onclick="setAmt(1000)" class="py-2.5 bg-gray-50 rounded-xl text-[10px] font-extrabold border border-gray-100 hover:bg-gray-100 transition-colors">+₹1,000</button>
+                <button onclick="setAmt(2000)" class="py-2.5 bg-gray-50 rounded-xl text-[10px] font-extrabold border border-gray-100 hover:bg-gray-100 transition-colors">+₹2,000</button>
+            </div>
+        </div>
+
+        <h2 class="text-[10px] font-black text-gray-400 uppercase tracking-widest ml-4 mb-4">Settlement Method</h2>
+        
+        <div class="space-y-3 mb-8">
+            <div onclick="selectMethod(this)" class="method-card selected p-5 rounded-[24px] flex justify-between items-center">
+                <div class="flex items-center gap-4">
+                    <div class="w-10 h-10 bg-white rounded-xl flex items-center justify-center shadow-sm">
+                        <img src="gk.webp" class="h-3 w-10 object-contain" alt="UPI">
+                    </div>
+                    <span class="text-[13px] font-black tracking-tight">UPI Smart Gateway</span>
+                </div>
+                <div class="radio-dot w-5 h-5 rounded-full border-2 border-yellow-400 flex items-center justify-center p-1">
+                    <div class="w-full h-full bg-yellow-400 rounded-full"></div>
+                </div>
+            </div>
+
+            <div onclick="selectMethod(this)" class="method-card p-5 rounded-[24px] flex justify-between items-center opacity-60">
+                <div class="flex items-center gap-4">
+                    <div class="w-10 h-10 bg-white rounded-xl flex items-center justify-center shadow-sm">
+                        <svg class="w-5 h-5 text-gray-400" fill="currentColor" viewBox="0 0 20 20"><path d="M4 4a2 2 0 00-2 2v1h16V6a2 2 0 00-2-2H4zM2 9v5a2 2 0 002 2h12a2 2 0 002-2V9H2z"/></svg>
+                    </div>
+                    <span class="text-[13px] font-black tracking-tight">Institutional Card</span>
+                </div>
+                <div class="radio-dot w-5 h-5 rounded-full border-2 border-gray-300 flex items-center justify-center p-1"></div>
+            </div>
+        </div>
+
+        <button onclick="processPayment()" id="pay-btn" class="w-full btn-yellow py-5 rounded-[22px] shadow-xl shadow-yellow-400/20 uppercase text-[11px] font-[900] tracking-[2px]">
+             Authorize Payment
+        </button>
+    </div>
+ <p id="pin-error" class="text-red-500 text-[9px] font-black uppercase hidden text-center tracking-widest mt-4">
+    ⚠ Limit: ₹500, ₹1000 or ₹2000 only
+</p>
+
+<div>
+
+ <script>
+    function formatTopup(input) {
+        let value = input.value.replace(/[^0-9]/g, '');
+        input.value = value ? "₹ " + Number(value).toLocaleString('en-IN') : "";
+    }
+
+    function setAmt(val) {
+        const input = document.getElementById('topup-amt');
+        input.value = "₹ " + val.toLocaleString('en-IN');
+        input.classList.remove('animate-shake', 'border-red-500');
+    }
+
+    function selectMethod(el) {
+        document.querySelectorAll('.method-card').forEach(card => {
+            card.classList.remove('selected', 'opacity-100');
+            card.classList.add('opacity-60');
+            const dot = card.querySelector('.radio-dot');
+            dot.classList.replace('border-yellow-400', 'border-gray-300');
+            dot.innerHTML = '';
+        });
+        el.classList.add('selected', 'opacity-100');
+        el.classList.remove('opacity-60');
+        const activeDot = el.querySelector('.radio-dot');
+        activeDot.classList.replace('border-gray-300', 'border-yellow-400');
+        activeDot.innerHTML = '<div class="w-full h-full bg-yellow-400 rounded-full scale-75 animate-pulse"></div>';
+    }
+
+    function processPayment() {
+    const amtInput = document.getElementById('topup-amt');
+    const btn = document.getElementById('pay-btn');
+    const errorMsg = document.getElementById('pin-error');
+    
+    const rawAmt = parseInt(amtInput.value.replace(/[^0-9]/g, ''));
+    const allowedAmounts = [500, 1000, 2000];
+
+    // --- Validation Logic ---
+    if (!allowedAmounts.includes(rawAmt)) {
+        // Error Message dikhao
+        errorMsg.classList.remove('hidden');
+        amtInput.classList.add('border-red-500', 'animate-shake');
+        
+        // 3 second baad error hide kar do
+        setTimeout(() => {
+            errorMsg.classList.add('hidden');
+            amtInput.classList.remove('border-red-500', 'animate-shake');
+        }, 3000);
+        
+        return;
+    }
+
+    // --- Success: Proceed to Gateway ---
+    errorMsg.classList.add('hidden'); // Agar pehle se error dikh raha ho
+    btn.innerHTML = `<div class="flex items-center justify-center gap-3">
+        <svg class="animate-spin h-4 w-4 text-black" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4" fill="none"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg>
+        CONNECTING...</div>`;
+    btn.disabled = true;
+
+    setTimeout(() => {
+        window.location.href = 'money.html?amt=' + rawAmt;
+    }, 1200);
+}
+</script>

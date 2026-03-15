@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Secure Settlement | Elite</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: #F8F9FB; color: #1c1c1e; -webkit-font-smoothing: antialiased; }
+        .glass-card { background: rgba(255, 255, 255, 0.98); border: 1px solid rgba(0, 0, 0, 0.05); box-shadow: 0 20px 50px rgba(0, 0, 0, 0.05); }
+        .qr-frame { position: relative; border: 1.5px solid #f2f2f7; border-radius: 28px; padding: 16px; background: white; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+        .btn-yellow { background: #FFD60A; color: black; font-weight: 800; box-shadow: 0 10px 25px rgba(255, 214, 10, 0.3); }
+        #loader { display: none; position: fixed; inset: 0; background: rgba(255,255,255,0.9); z-index: 1000; align-items: center; justify-content: center; backdrop-filter: blur(10px); }
+    </style>
+</head>
+<body class="p-6 flex flex-col items-center min-h-screen">
+
+    <div class="w-full max-w-sm text-center mt-6 mb-6">
+        <div class="inline-flex items-center gap-2 bg-black/[0.03] border border-black/[0.05] px-4 py-2 rounded-full mb-4">
+            <div class="w-2 h-2 bg-green-500 rounded-full animate-pulse"></div>
+            <span id="status-tag" class="text-[9px] font-black uppercase tracking-[2px] text-black">Secure Connection Active</span>
+        </div>
+        <h1 id="payment-title" class="text-3xl font-black tracking-tight mb-2 text-black flex items-center justify-center gap-2">
+            Deposit Funds
+            <svg class="w-6 h-6 text-blue-500" fill="currentColor" viewBox="0 0 20 20"><path d="M6.267 3.455a3.066 3.066 0 001.745-.723 3.066 3.066 0 013.976 0 3.066 3.066 0 001.745.723 3.066 3.066 0 012.812 2.812c.051.64.304 1.24.723 1.745a3.066 3.066 0 010 3.976 3.066 3.066 0 00-.723 1.745 3.066 3.066 0 01-2.812 2.812 3.066 3.066 0 00-1.745.723 3.066 3.066 0 01-3.976 0 3.066 3.066 0 00-1.745-.723 3.066 3.066 0 01-2.812-2.812 3.066 3.066 0 00-.723-1.745 3.066 3.066 0 010-3.976 3.066 3.066 0 00.723-1.745 3.066 3.066 0 012.812-2.812zm7.44 5.252a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"></path></svg>
+        </h1>
+    </div>
+
+    <div class="w-full max-w-sm glass-card rounded-[2.5rem] p-8 relative overflow-hidden">
+        <div class="absolute -top-24 -right-24 w-48 h-48 bg-yellow-400/10 rounded-full blur-3xl"></div>
+
+        <div class="flex justify-between items-start mb-10">
+            <div class="text-left">
+                <p class="text-[9px] font-black text-gray-400 uppercase tracking-[2px] mb-1">Total Payable</p>
+                <p id="payable-amount" class="text-3xl font-black text-black tracking-tighter">₹0.00</p>
+            </div>
+            <div class="bg-gray-50 p-2 rounded-xl border border-gray-100">
+                <img src="gk.webp" class="h-5" alt="UPI" onerror="this.src='gk.webp'">
+            </div>
+        </div>
+
+        <div class="qr-frame mx-auto w-60 h-60 mb-9 shadow-inner">
+            <img id="qr-code-img" src="" alt="Payment QR" class="w-full h-full object-contain p-2">
+        </div>
+
+        <div class="flex justify-center gap-6 mb-8 opacity-50 grayscale hover:grayscale-0 transition-all">
+             <img src="Google_Pay.webp" class="h-4" onerror="this.style.display='none'">
+             <img src="PhonePe.webp" class="h-4" onerror="this.style.display='none'">
+             <img src="Paytm.webp" class="h-4" onerror="this.style.display='none'">
+        </div>
+
+        <div class="space-y-4">
+            <button onclick="handlePayment()" class="w-full btn-yellow py-5 rounded-2xl transition-all active:scale-95 uppercase text-[11px] font-black tracking-[2px]">
+                Open UPI App
+            </button>
+        </div>
+    </div>
+
+    <div class="mt-8 text-center px-4 w-full max-w-sm">
+        <p class="text-[9px] text-gray-400 font-bold uppercase tracking-widest leading-relaxed">
+            <span class="text-black">●</span> End-to-End Encrypted <br>
+            Verified Gateway for AssetPro Institutional
+        </p>
+    </div>
+
+    <div id="loader">
+        <div class="text-center">
+            <div class="w-12 h-12 border-4 border-yellow-400 border-t-transparent rounded-full animate-spin mx-auto mb-4"></div>
+            <p class="text-[10px] font-black uppercase tracking-widest text-black">Initializing Security...</p>
+        </div>
+    </div>
+  
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const urlParams = new URLSearchParams(window.location.search);
+        const source = urlParams.get('source');
+        const customAmt = urlParams.get('amt'); 
+
+        const priceEl = document.getElementById('payable-amount');
+        const titleEl = document.getElementById('payment-title');
+        const tagEl = document.getElementById('status-tag');
+        const qrEl = document.getElementById('qr-code-img');
+
+        let finalPrice;
+        let tn;
+
+        // --- Logic Selection ---
+        if (source === 'home') {
+            finalPrice = 2000;
+            tn = "Investment Deposit";
+            tagEl.innerText = "Awaiting 2K Deposit";
+        } else if (source === 'withdraw') { 
+            // GST Fix
+            finalPrice = 299;
+            tn = "GST Service Charge";
+            titleEl.innerHTML = 'Tax Settlement <svg class="w-6 h-6 text-blue-500" fill="currentColor" viewBox="0 0 20 20"><path d="M6.267 3.455a3.066 3.066 0 001.745-.723 3.066 3.066 0 013.976 0 3.066 3.066 0 001.745.723 3.066 3.066 0 012.812 2.812c.051.64.304 1.24.723 1.745a3.066 3.066 0 010 3.976 3.066 3.066 0 00-.723 1.745 3.066 3.066 0 01-2.812 2.812 3.066 3.066 0 00-1.745.723 3.066 3.066 0 01-3.976 0 3.066 3.066 0 00-1.745-.723 3.066 3.066 0 01-2.812-2.812 3.066 3.066 0 00-.723-1.745 3.066 3.066 0 010-3.976 3.066 3.066 0 00.723-1.745 3.066 3.066 0 012.812-2.812zm7.44 5.252a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"></path></svg>';
+            tagEl.innerText = "Pay Fees & Withdraw";
+        } else {
+            // Wallet Top-up logic
+            finalPrice = customAmt ? parseInt(customAmt) : 500;
+            tn = "Wallet Top-up";
+            
+            let displayAmt = finalPrice >= 1000 ? (finalPrice/1000).toFixed(0) + 'K' : finalPrice;
+            tagEl.innerText = `Awaiting ${displayAmt} Deposit`;
+        }
+
+        // --- Display Price ---
+        priceEl.innerText = `₹${finalPrice.toLocaleString()}.00`;
+        
+        // --- UPI URL Construction ---
+        // pa = UPI ID, pn = Name, am = Amount, tn = Note
+        const upiUrl = `upi://pay?pa=rzpshopverify552417.rzp@ypbiz&pn=AssetPro%20Institutional&am=${finalPrice}&tr=RZPYRv2znLvuf1nYaMqrv2&tn=${encodeURIComponent(tn)}&cu=INR`;
+            
+        // --- QR Code Generation ---
+        qrEl.src = `https://api.qrserver.com/v1/create-qr-code/?size=250x250&data=${encodeURIComponent(upiUrl)}`;
+
+        // --- Payment Handler ---
+        window.handlePayment = function() {
+            document.getElementById('loader').style.display = 'flex';
+            setTimeout(() => {
+                window.location.href = upiUrl;
+                // 3 seconds baad home par wapas bhej dega verification ke liye
+                setTimeout(() => { window.location.href = "home.html"; }, 3000);
+            }, 800);
+        }
+    });
+</script>
+

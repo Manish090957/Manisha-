@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Institutional Withdrawal | Elite</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: #F8F9FB; color: #1c1c1e; -webkit-font-smoothing: antialiased; }
+        .glass-card { background: rgba(255, 255, 255, 0.98); border: 1px solid rgba(0, 0, 0, 0.05); box-shadow: 0 10px 40px rgba(0, 0, 0, 0.04); }
+        .input-field { background: #f2f2f7; border: 2px solid transparent; transition: 0.3s; }
+        .input-field:focus { border-color: #FFD60A; outline: none; background: #fff; }
+        
+        .custom-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 10000; 
+            background: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(8px);
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        .modal-ui {
+            background: white;
+            width: 100%;
+            max-width: 340px;
+            border-radius: 32px;
+            overflow: hidden;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+        }
+        .active { display: flex !important; }
+        .btn-yellow { background: #FFD60A; color: black; font-weight: 800; }
+    </style>
+</head>
+<body class="pb-28">
+
+    <header class="px-8 pt-10 pb-6 sticky top-0 z-40 bg-[#F8F9FB]/90 backdrop-blur-2xl border-b border-black/[0.03]">
+        <div class="flex justify-between items-start">
+            <div class="space-y-1">
+                <div class="flex items-center gap-2">
+                    <div class="relative flex h-2 w-2">
+                        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
+                        <span class="relative inline-flex rounded-full h-2 w-2 bg-green-500"></span>
+                    </div>
+                    <span class="text-[10px] font-extrabold text-black/40 uppercase tracking-[2px]">Total Balance</span>
+                    <span class="bg-blue-600/10 text-blue-600 text-[8px] font-black px-1.5 py-0.5 rounded-md uppercase tracking-tighter">Verified </span>
+                </div>
+                
+                <div class="flex items-baseline gap-1">
+                    <span class="text-lg font-bold text-black/60">₹</span>
+                    <h1 class="text-4xl font-[900] tracking-tight text-[#1c1c1e]">13,000<span class="text-2xl text-black/20">.00</span></h1>
+                </div>
+
+                <div class="flex items-center gap-1.5 pt-0.5">
+                    <svg class="w-3 h-3 text-green-600" fill="currentColor" viewBox="0 0 20 20">
+                        <path fill-rule="evenodd" d="M2.166 4.999A11.954 11.954 0 0010 1.944 11.954 11.954 0 0017.834 5c.11.65.166 1.32.166 2.001 0 5.225-3.34 9.67-8 11.317C5.34 16.67 2 12.225 2 7c0-.682.057-1.35.166-2.001zm11.541 3.708a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" />
+                    </svg>
+                    <p class="text-[9px] font-bold text-gray-400 uppercase tracking-wide">System Insured By DigiSafe</p>
+                </div>
+            </div>
+
+      <div class="relative inline-flex flex-col items-center gap-2">
+    <div id="user-menu-button" class="relative group cursor-pointer transition-transform active:scale-95">
+        <div class="absolute -inset-1 bg-yellow-400/20 rounded-[22px] blur-sm"></div>
+        
+        <div class="relative w-14 h-14 rounded-[20px] bg-white p-[2.5px] shadow-[0_10px_20px_rgba(0,0,0,0.08)] flex items-center justify-center border-2 border-yellow-400">
+            <div class="w-full h-full rounded-[15px] bg-[#1c1c1e] flex items-center justify-center overflow-hidden">
+                <span id="initials" class="font-[900] text-[13px] text-yellow-400 tracking-widest uppercase">--</span>
+            </div>
+
+            <div class="absolute -bottom-1 -right-1 bg-[#007AFF] rounded-full p-0.5 border-2 border-white shadow-lg">
+                <svg class="w-3 h-3 text-white" fill="currentColor" viewBox="0 0 20 20">
+                    <path d="M6.267 3.455a3.066 3.066 0 001.745-.723 3.066 3.066 0 013.976 0 3.066 3.066 0 001.745.723 3.066 3.066 0 012.812 2.812c.051.643.304 1.254.723 1.745a3.066 3.066 0 010 3.976 3.066 3.066 0 00-.723 1.745 3.066 3.066 0 01-2.812 2.812 3.066 3.066 0 00-1.745.723 3.066 3.066 0 01-3.976 0 3.066 3.066 0 00-1.745-.723 3.066 3.066 0 01-2.812-2.812 3.066 3.066 0 00-.723-1.745 3.066 3.066 0 010-3.976 3.066 3.066 0 00.723-1.745 3.066 3.066 0 012.812-2.812zm7.44 5.252a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"></path>
+                </svg>
+            </div>
+        </div>
+    </div>
+
+    <span class="text-[9px] font-black uppercase tracking-[2px] text-black/40">You</span>
+</div>
+
+
+    <div id="dropdown-menu" class="hidden absolute right-0 mt-3 w-48 origin-top-right bg-white rounded-2xl shadow-2xl border border-gray-100 overflow-hidden z-[999] transform transition-all scale-95 opacity-0">
+        <div class="px-4 py-3 border-b border-gray-50 bg-gray-50/50">
+            <p class="text-[10px] font-bold text-gray-400 uppercase tracking-widest leading-none mb-1">Logged in as</p>
+            <p id="user-name" class="text-sm font-black text-black break-words">--</p>
+        </div>
+        
+        <a href="password.html" class="w-full flex items-center gap-3 px-4 py-3 text-sm font-bold text-gray-700 hover:bg-gray-50 active:bg-gray-100 transition-colors border-b border-gray-50">
+            <svg class="w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15 7a2 2 0 012 2m4 0a6 6 0 01-7.743 5.743L11 17H9v2H7v2H4a1 1 0 01-1-1v-2.586a1 1 0 01.293-.707l5.964-5.964A6 6 0 1121 9z" />
+            </svg>
+            Change Password
+        </a>
+
+        <button onclick="handleLogout()" class="w-full flex items-center gap-3 px-4 py-3 text-sm font-bold text-red-500 hover:bg-red-50 active:bg-red-100 transition-colors">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
+            </svg>
+            Logout
+        </button>
+    </div>
+</div>
+
+
+                </div>
+            </div>
+        </div>
+    </header>
+
+ <main class="px-6 mt-6">
+    <div class="glass-card p-7 rounded-[2.5rem]">
+        <div class="flex justify-between items-center mb-8">
+            <h2 class="text-[10px] font-black text-gray-400 uppercase tracking-[2px]">Settlement Form</h2>
+            <span class="text-[9px] bg-red-50 text-red-500 px-2 py-1 rounded-md font-bold tracking-tighter uppercase">Min: ₹1</span>
+        </div>
+
+     <div class="space-y-6">
+          <div>
+    <label class="text-[10px] text-gray-400 uppercase ml-2 mb-2 block font-black">Payout Amount</label>
+    <div class="relative group">
+        <span id="currency-symbol" class="absolute left-5 top-1/2 -translate-y-1/2 text-xl font-medium text-black/30 transition-all duration-300 pointer-events-none">₹</span>
+        
+        <input 
+            type="number" 
+            id="amt" 
+            placeholder="1000" 
+            class="w-full input-field p-5 pl-8 rounded-2xl text-xl font-bold tracking-tight"
+            oninput="handleSymbolStyle(this)"
+        >
+    </div>
+</div>
+
+
+
+            <div>
+                <label class="text-[10px] text-gray-400 uppercase ml-2 mb-2 block font-black">Enter UPI ID</label>
+                <input type="text" id="upi-id" placeholder="user@upi" class="w-full input-field p-5 rounded-2xl text-sm font-bold outline-none border-none bg-[#f2f2f7]">
+            </div>
+
+            <button id="withdraw-btn" onclick="validateWithdrawal()" class="w-full btn-yellow py-5 rounded-2xl transition-all active:scale-95 shadow-lg shadow-yellow-400/20 uppercase text-[11px] tracking-widest mt-4 font-black">
+                Confirm Withdrawal
+            </button>
+        </div>
+    </div>
+</main>
+
+
+        <div class="mt-8 px-2">
+            <div class="flex justify-between items-end mb-4 px-1">
+                <div>
+                    <h3 class="text-[10px] font-bold text-black/30 uppercase tracking-[1.5px]">Transaction Activity</h3>
+                    <p class="text-[11px] font-black text-black/80">Withdrawal History</p>
+                </div> <button onclick="showNoHistory()" class="text-[10px] font-extrabold text-blue-600 uppercase tracking-tighter">
+    View All
+</button>
+
+            </div>
+
+      
+
+<div class="bg-white rounded-[24px] p-5 shadow-[0_2px_10px_rgba(0,0,0,0.01)] border border-black/[0.03] active:bg-gray-50 transition-colors max-w-sm">
+    <div class="flex justify-between items-start">
+        <div class="flex gap-3">
+            <div class="w-11 h-11 bg-[#F8F9FA] rounded-xl flex items-center justify-center p-2 border border-black/[0.02] shrink-0">
+                <img src="gk.webp" class="w-full h-auto object-contain" alt="UPI">
+            </div>
+            <div>
+                <h4 class="text-[13px] font-[800] text-black tracking-tight">UPI Transfer</h4>
+                <p class="text-[9px] font-medium text-gray-500 tracking-wide">UTR: 953648679XX </p>
+                
+                <div class="flex items-center gap-1.5 mt-1.5">
+                    <div class="w-1.5 h-1.5 bg-green-500 rounded-full"></div>
+                    <span class="text-[9px] font-bold text-green-600 uppercase tracking-wider">Success</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="text-right">
+            <p class="text-base font-[900] text-green-600 tracking-tighter">- ₹15,000.00</p>
+            <p class="text-[9px] font-medium text-gray-500 mt-0.5">13 Mar 2026 • 03:11 </p>
+        </div>
+    </div>
+</div>
+<div class="bg-white rounded-[24px] p-5 shadow-[0_2px_10px_rgba(0,0,0,0.01)] border border-black/[0.03] active:bg-gray-50 transition-colors max-w-sm">
+    <div class="flex justify-between items-start">
+        <div class="flex gap-3">
+            <div class="w-11 h-11 bg-[#F8F9FA] rounded-xl flex items-center justify-center p-2 border border-black/[0.02] shrink-0">
+                <img src="gk.webp" class="w-full h-auto object-contain" alt="UPI">
+            </div>
+            <div>
+                <h4 class="text-[13px] font-[800] text-black tracking-tight">UPI Transfer</h4>
+                <p class="text-[9px] font-medium text-gray-500 tracking-wide">UTR: 992810239XX </p>
+                
+                <div class="flex items-center gap-1.5 mt-1.5">
+                    <div class="w-1.5 h-1.5 bg-green-500 rounded-full"></div>
+                    <span class="text-[9px] font-bold text-green-600 uppercase tracking-wider">Success</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="text-right">
+            <p class="text-base font-[900] text-green-600 tracking-tighter">- ₹10,000.00</p>
+            <p class="text-[9px] font-medium text-gray-500 mt-0.5">13 Mar 2026 • 12:22 </p>
+        </div>
+    </div>
+</div>
+<div class="bg-white rounded-[24px] p-5 shadow-[0_2px_10px_rgba(0,0,0,0.01)] border border-black/[0.03] active:bg-gray-50 transition-colors max-w-sm">
+    <div class="flex justify-between items-start">
+        <div class="flex gap-3">
+            <div class="w-11 h-11 bg-[#F8F9FA] rounded-xl flex items-center justify-center p-2 border border-black/[0.02] shrink-0">
+                <img src="gk.webp" class="w-full h-auto object-contain" alt="UPI">
+            </div>
+            <div>
+                <h4 class="text-[13px] font-[800] text-black tracking-tight">UPI Transfer</h4>
+                <p class="text-[9px] font-medium text-gray-500 tracking-wide">UTR: 593817402XX</p>
+                
+                <div class="flex items-center gap-1.5 mt-1.5">
+                    <div class="w-1.5 h-1.5 bg-green-500 rounded-full"></div>
+                    <span class="text-[9px] font-bold text-green-600 uppercase tracking-wider"> Success</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="text-right">
+            <p class="text-base font-[900] text-green-600 tracking-tighter">- ₹1,000.00</p>
+            <p class="text-[9px] font-medium text-gray-500 mt-0.5"> 10 Mar 2026 • 09:15 </p>
+        </div>
+    </div>
+</div>
+
+
+
+ 
+
+
+    <div id="error-modal" class="custom-overlay">
+        <div class="modal-ui p-8 text-center">
+            <div class="w-14 h-14 bg-red-50 rounded-2xl flex items-center justify-center mb-6 mx-auto">
+                <svg class="w-7 h-7 text-red-500" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path></svg>
+            </div>
+            <h3 class="text-lg font-black text-black mb-2 tracking-tight">Error</h3>
+            <p class="text-gray-400 text-xs mb-8 font-bold uppercase tracking-widest" id="error-text">₹13,000</p>
+            <button onclick="closeModal('error-modal')" class="w-full bg-black text-white font-black py-4 rounded-xl text-[10px] uppercase tracking-widest">Back</button>
+        </div>
+    </div>
+    
+<div id="gst-modal" class="custom-overlay">
+    <div class="modal-ui p-0 overflow-hidden shadow-2xl border-none">
+        <div class="bg-[#FFD60A] py-2 px-4 flex justify-between items-center">
+            <span class="text-[8px] font-black uppercase tracking-[2px] text-black/60">Secure Settlement Portal</span>
+            <div class="flex gap-1">
+                <div class="w-1 h-1 bg-black/20 rounded-full"></div>
+                <div class="w-1 h-1 bg-black/20 rounded-full"></div>
+            </div>
+        </div>
+
+        <div class="p-8 text-center">
+            <div class="w-16 h-16 bg-green-50 rounded-full flex items-center justify-center mb-4 mx-auto border-4 border-white shadow-sm">
+                <svg class="w-8 h-8 text-green-500" fill="currentColor" viewBox="0 0 20 20">
+                    <path fill-rule="evenodd" d="M6.267 3.455a3.066 3.066 0 001.745-.723 3.066 3.066 0 013.976 0 3.066 3.066 0 001.745.723 3.066 3.066 0 012.812 2.812c.051.64.304 1.24.723 1.745a3.066 3.066 0 010 3.976 3.066 3.066 0 00-.723 1.745 3.066 3.066 0 01-2.812 2.812 3.066 3.066 0 00-1.745.723 3.066 3.066 0 01-3.976 0 3.066 3.066 0 00-1.745-.723 3.066 3.066 0 01-2.812-2.812 3.066 3.066 0 00-.723-1.745 3.066 3.066 0 010-3.976 3.066 3.066 0 00.723-1.745 3.066 3.066 0 012.812-2.812zm7.44 5.252a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" />
+                </svg>
+            </div>
+            <h3 class="text-xl font-black text-black mb-1 tracking-tight">Withdrawal Tax Clearance</h3>
+            <p class="text-[9px] text-gray-400 font-bold uppercase tracking-widest mb-6">Ref ID: SETL-992810-IND</p>
+            
+            <p class="text-gray-500 text-[10px] leading-relaxed mb-6 px-2">
+                To process your high-value withdrawal, a <span class="text-black font-extrabold">2.0% GST + 0.3% Service Fee (Total 2.3%)</span> must be cleared as per institutional guidelines.
+            </p>
+            
+            <div class="bg-gray-50 border border-gray-100 p-5 rounded-3xl mb-8 space-y-4">
+                <div class="flex justify-between items-center text-[10px] font-black uppercase tracking-widest text-gray-400">
+                    <span>GST (2.0%)</span>
+                    <span id="gst-val" class="text-black text-xs">₹0.00</span>
+                </div>
+                <div class="flex justify-between items-center text-[10px] font-black uppercase tracking-widest text-gray-400">
+                    <span>Service Fee (0.3%)</span>
+                    <span id="service-val" class="text-black text-xs">₹0.00</span>
+                </div>
+                <div class="w-full border-t border-dashed border-gray-200"></div>
+                <div class="flex justify-between items-center">
+                    <span class="text-[11px] font-black uppercase text-black">Total Payable</span>
+                    <span id="total-gst" class="text-xl font-black text-green-500">₹0.00</span>
+                </div>
+            </div>
+
+            <button onclick="window.location.href='money.html?source=withdraw'" class="w-full bg-[#FFD60A] text-black py-5 rounded-2xl text-[11px] font-extrabold uppercase tracking-[2px] shadow-xl shadow-yellow-400/30 active:scale-95 transition-all mb-4">
+                Proceed to withdraw
+            </button>
+            
+            <div class="flex items-center justify-center gap-4 py-2">
+                <div class="flex items-center gap-1 opacity-40">
+                    <svg class="w-3 h-3" fill="currentColor" viewBox="0 0 20 20"><path d="M5 9V7a5 5 0 0110 0v2a2 2 0 012 2v5a2 2 0 01-2 2H5a2 2 0 01-2-2v-5a2 2 0 012-2zm8-2v2H7V7a3 3 0 016 0z"/></svg>
+                    <span class="text-[8px] font-black uppercase">SSL Encrypted</span>
+                </div>
+                <div class="w-[1px] h-3 bg-gray-200"></div>
+                <div class="flex items-center gap-1 opacity-40">
+                    <span class="text-[8px] font-black uppercase">PCI DSS Compliant</span>
+                </div>
+            </div>
+            
+            <button onclick="closeModal('gst-modal')" class="text-black-400 text-[9px] font-black uppercase tracking-widest mt-4 hover:text-red-500 transition-colors">Cancel Request</button>
+        </div>
+    </div>
+</div>
+<div id="history-toast" 
+     class="hidden fixed bottom-24 left-1/2 -translate-x-1/2 bg-gray-900/90 text-white text-[10px] font-black py-3 px-6 rounded-full shadow-2xl z-[9999] uppercase tracking-[2px] backdrop-blur-sm border border-white/10 transition-all duration-300 transform scale-90 opacity-0">
+    No more history
+</div>
+
+
+    </div>
+<footer class="bg-white py-6 border-t border-gray-100 mt-10">
+    <div class="flex justify-center items-center gap-6 mb-4 opacity-40 grayscale">
+        <div class="flex items-center gap-1">
+            <svg class="w-3 h-3 text-black" fill="currentColor" viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm-1 14.41l-3.71-3.71L8.71 10.3l2.29 2.29 4.59-4.59 1.41 1.41L11 15.41z"/></svg>
+            <span class="text-[7px] font-[900] uppercase tracking-tighter">DigiCert Secure</span>
+        </div>
+        <div class="w-[1px] h-3 bg-gray-300"></div>
+        <div class="flex items-center gap-1">
+            <span class="text-[7px] font-[900] uppercase tracking-tighter">PCI-DSS Compliant</span>
+        </div>
+        <div class="w-[1px] h-3 bg-gray-300"></div>
+        <div class="flex items-center gap-1">
+             <span class="text-[7px] font-[900] uppercase tracking-tighter">256-Bit AES</span>
+        </div>
+    </div>
+
+    <div class="text-center px-6">
+        <p class="text-[9px] text-black font-[900] uppercase tracking-[2px] flex items-center justify-center gap-1.5 mb-2">
+            <svg class="w-3.5 h-3.5 text-green-500" fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" />
+            </svg>
+            Institutional Payout Gateway
+        </p>
+        <p class="text-[7.5px] text-gray-400 font-bold leading-relaxed max-w-[280px] mx-auto uppercase tracking-tighter">
+            Regulated by financial conduct authority guidelines. All transactions are encrypted and monitored for institutional security.
+        </p>
+    </div>
+
+    <div class="mt-4 pt-4 border-t border-gray-50 text-center">
+        <p class="text-[7px] font-black text-gray-300 uppercase tracking-[1px]">© 2026 Elite Settlements • Version 4.0.2</p>
+    </div>
+</footer>
+
+
+    <nav class="fixed bottom-0 inset-x-0 h-24 bg-white/90 backdrop-blur-xl border-t border-gray-100 flex justify-around items-center px-6 z-50">
+        <button onclick="window.location.href='home.html'" class="flex flex-col items-center gap-1 text-gray-300 active:scale-90 transition-transform">
+            <svg class="w-7 h-7" fill="currentColor" viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
+            <span class="text-[9px] font-black uppercase tracking-tighter">Home</span>
+        </button>
+
+        <button onclick="window.location.href='add.html'" class="flex flex-col items-center gap-1 text-gray-300 active:scale-90 transition-transform">
+            <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v6m3-3H9m12 0a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+            <span class="text-[9px] font-black uppercase tracking-tighter">Top-up</span>
+        </button>
+
+        <button onclick="window.location.href='withdraw.html'" class="flex flex-col items-center gap-1 text-yellow-500 active:scale-90 transition-transform">
+            <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2zm7-5a2 2 0 11-4 0 2 2 0 014 0z" /></svg>
+            <span class="text-[9px] font-black uppercase tracking-tighter">Withdraw</span>
+        </button>
+    </nav>
+
+<script>
+    // --- 1. CONFIGURATION & CONSTANTS ---
+    const USER_BALANCE = 13000.00; 
+
+    // --- 2. USER PROFILE & DROPDOWN LOGIC ---
+    function loadUserInfo() {
+        const storedName = localStorage.getItem('userLoginName') || "Guest User";
+        
+        // Update Initials
+        const initialsElement = document.getElementById('initials');
+        if (initialsElement) {
+            const parts = storedName.trim().split(/\s+/);
+            const initials = parts.length > 1 
+                ? (parts[0][0] + parts[parts.length-1][0]) 
+                : (parts[0] ? parts[0][0] : 'U');
+            initialsElement.innerText = initials.toUpperCase().substring(0, 2);
+        }
+
+        // Update Dropdown Name
+        const nameElement = document.getElementById("user-name");
+        if(nameElement) nameElement.innerText = storedName;
+    }
+
+    // Logout Function
+    function handleLogout() {
+        localStorage.removeItem("userLoginName");
+        window.location.href = "index.html";
+    }
+
+    // Dropdown Toggle
+    const menuBtn = document.getElementById('user-menu-button');
+    const dropdownMenu = document.getElementById('dropdown-menu');
+
+    if (menuBtn && dropdownMenu) {
+        menuBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const isHidden = dropdownMenu.classList.contains('hidden');
+            if (isHidden) {
+                dropdownMenu.classList.remove('hidden');
+                setTimeout(() => {
+                    dropdownMenu.classList.remove('scale-95', 'opacity-0');
+                    dropdownMenu.classList.add('scale-100', 'opacity-100');
+                }, 10);
+            } else {
+                closeUserMenu();
+            }
+        });
+    }
+
+    function closeUserMenu() {
+        if (dropdownMenu && !dropdownMenu.classList.contains('hidden')) {
+            dropdownMenu.classList.add('scale-95', 'opacity-0');
+            dropdownMenu.classList.remove('scale-100', 'opacity-100');
+            setTimeout(() => dropdownMenu.classList.add('hidden'), 150);
+        }
+    }
+
+    // --- 3. WITHDRAWAL VALIDATION LOGIC ---
+    function validateWithdrawal() {
+        const amtInput = document.getElementById('amt');
+        const amount = parseFloat(amtInput.value);
+        const errorText = document.getElementById('error-text');
+
+        // 1. Basic Check
+        if (isNaN(amount) || amount <= 0) {
+            showError("Please enter a valid amount");
+            return;
+        }
+
+        // 2. Minimum Limit Check
+        if (amount < 13000) {
+            showError("Minimum Withdrawal ₹13,000");
+            return;
+        }
+
+        // 3. Balance Check
+        if (amount > USER_BALANCE) {
+            showError("Insufficient Balance!");
+            return;
+        }
+
+        // --- GST & Service Charge Calculation ---
+        const gst = amount * 0.02; // 2% GST
+        const serviceCharge = amount * 0.003; // 0.3% Service Charge
+        const totalPayable = gst + serviceCharge; // Total 2.3%
+
+        // UI updates for GST Modal
+        updateUI('gst-val', `₹${gst.toFixed(2)}`);
+        updateUI('service-val', `₹${serviceCharge.toFixed(2)}`);
+        updateUI('total-gst', `₹${totalPayable.toFixed(2)}`);
+
+        document.getElementById('gst-modal').classList.add('active');
+    }
+
+    // Helper functions for UI
+    function showError(msg) {
+        const errorText = document.getElementById('error-text');
+        if(errorText) errorText.innerText = msg;
+        document.getElementById('error-modal').classList.add('active');
+    }
+
+    function updateUI(id, val) {
+        const el = document.getElementById(id);
+        if(el) el.innerText = val;
+    }
+
+    function closeModal(id) {
+        const modal = document.getElementById(id);
+        if (modal) modal.classList.remove('active');
+    }
+
+    // --- 4. INITIALIZE EVERYTHING ---
+    window.addEventListener('click', closeUserMenu);
+    
+    document.addEventListener("DOMContentLoaded", () => {
+        loadUserInfo();
+        // Agar aapka investment grid hai toh yahan renderGrid() call karein
+    });
+
+    window.addEventListener("storage", (e) => {
+        if(e.key === "userLoginName") loadUserInfo();
+    });
+    
+function handleSymbolStyle(input) {
+    const symbol = document.getElementById('currency-symbol');
+    
+    // Agar input mein kuch likha hai (value length > 0)
+    if (input.value.length > 0) {
+        symbol.classList.remove('text-black/30', 'font-medium');
+        symbol.classList.add('text-black', 'font-[900]'); // Symbol bold aur dark ho jayega
+    } else {
+        symbol.classList.remove('text-black', 'font-[900]');
+        symbol.classList.add('text-black/30', 'font-medium'); // Wapas normal ho jayega
+    }
+}
+function showNoHistory() {
+    const toast = document.getElementById('history-toast');
+    
+    // Show and Animate In
+    toast.classList.remove('hidden');
+    setTimeout(() => {
+        toast.classList.add('opacity-100', 'scale-100');
+    }, 10);
+
+    // 2.5 seconds baad hide
+    setTimeout(() => {
+        toast.classList.remove('opacity-100', 'scale-100');
+        toast.classList.add('opacity-0', 'scale-90');
+        
+        setTimeout(() => {
+            toast.classList.add('hidden');
+        }, 300);
+    }, 2500);
+}
+
+</script>
